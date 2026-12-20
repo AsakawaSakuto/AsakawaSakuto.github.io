@@ -62,12 +62,11 @@ dialog.addEventListener("click", event => {
 dialog.querySelector(".next").addEventListener("click", () => selectSlide(currentSlide + 1));
 dialog.querySelector(".prev").addEventListener("click", () => selectSlide(currentSlide - 1));
 
-for (const viewer of [dialog, document.querySelector(".gallery")]) {
+function enableSlideNavigation(viewer, move) {
   viewer.addEventListener("keydown", event => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    selectSlide(currentSlide + (event.key === "ArrowLeft" ? -1 : 1));
-    if (thumbs.includes(event.target)) thumbs[currentSlide].focus();
+    move(event.key === "ArrowLeft" ? -1 : 1);
   });
   let start;
   viewer.addEventListener("touchstart", event => {
@@ -77,7 +76,27 @@ for (const viewer of [dialog, document.querySelector(".gallery")]) {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) selectSlide(currentSlide + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+  });
+}
+for (const viewer of [dialog, document.querySelector(".gallery")]) {
+  enableSlideNavigation(viewer, step => {
+    selectSlide(currentSlide + step);
+    if (thumbs.includes(document.activeElement)) thumbs[currentSlide].focus();
   });
 }
 selectSlide(0);
+
+const portraits = document.querySelector(".portraits");
+const photos = portraits.querySelectorAll("figure");
+let photoIndex = 0;
+
+function movePortrait(step) {
+  photos[photoIndex].hidden = true;
+  photoIndex = (photoIndex + step + photos.length) % photos.length;
+  photos[photoIndex].hidden = false;
+}
+
+portraits.querySelector(".portrait-prev").addEventListener("click", () => movePortrait(-1));
+portraits.querySelector(".portrait-next").addEventListener("click", () => movePortrait(1));
+enableSlideNavigation(portraits, movePortrait);

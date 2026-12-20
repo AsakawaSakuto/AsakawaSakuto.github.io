@@ -97,7 +97,38 @@ nav a.active::after { content: ""; position: absolute; bottom: 1px; left: 50%; w
     gap: round(nearest, 12%, 8px);
   }
 }
-.portrait { width: 100%; }
+/* Leave the caption below the row so the arrows align with the photo. */
+.portraits {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 16px;
+  align-items: center;
+  margin: 0 -48px 40px;
+}
+.portraits figure { position: relative; margin: 0; }
+.portraits img { width: 100%; }
+.portraits figcaption {
+  position: absolute;
+  top: calc(100% + 16px);
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 24px;
+  letter-spacing: .08em;
+}
+.portraits button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 48px;
+  border: 1px solid #42516b;
+  border-radius: 50%;
+  color: var(--mint);
+}
+.portraits button:hover { background: #122537; border-color: var(--mint); }
+.portraits button:active { transform: scale(.94); }
+.portrait-prev svg { transform: rotate(180deg); }
 .meta, .scroll, .caption b { font: 700 14px/1.4 var(--type); color: var(--mint); letter-spacing: .14em; }
 h1 img { width: 100%; margin-bottom: var(--group-space); }
 h1 span { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: clamp(20px,1.75vw,30px); line-height: 1.5; letter-spacing: .22em; }
@@ -228,6 +259,7 @@ dialog::backdrop { background: #010510f5; }
 .prev svg { transform: rotate(180deg); }
 
 @media (max-width: 1120px) {
+  .portraits { gap: 8px; margin-inline: -24px; }
   :root { --gutter: 48px; --column-space: 40px; }
   @supports (margin: round(nearest, 1vw, 8px)) {
     :root { --gutter: round(nearest, 5%, 8px); }
@@ -283,10 +315,10 @@ dialog::backdrop { background: #010510f5; }
   .github .out { display: none; }
   #menu { margin-left: 0; }
   .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-block: 32px 40px; text-align: center; }
-  .portrait { grid-row: 1; justify-self: center; width: 216px; }
+  .portraits { grid-row: 1; justify-self: center; margin-inline: 0; width: min(100%, 328px); }
   @supports (margin: round(nearest, 1vw, 8px)) {
     /* Keep both insets on the grid, including on odd-width phones. */
-    .portrait { width: calc(100% - 2 * round(nearest, 50% - 108px, 8px)); }
+    .portraits { width: calc(100% - 2 * max(0px, round(nearest, 50% - 164px, 8px))); }
   }
   h1 span, .actions { justify-content: center; }
   h1 img { width: min(100%, 400px); margin-inline: auto; }

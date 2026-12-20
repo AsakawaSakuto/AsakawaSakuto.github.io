@@ -7,8 +7,8 @@
   <title>浅川 咲人 | Game Programmer Portfolio</title>
   <meta name="description" content="ゲームプログラマー浅川咲人のポートフォリオ。自作のDirectX 12エンジンで開発中のGIGA Survivorを中心に、大量の敵を動かす工夫と試遊データを使ったゲーム設計を紹介します。">
   <link rel="icon" href="portfolio-assets/images/bit.svg">
-  <link rel="stylesheet" href="styles.css?v=374d51fe">
-  <script src="script.js?v=8d197fd8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5f0e7913">
+  <script src="script.js?v=a8e40092" defer></script>
 </head>
 <body id="top">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,7 +49,28 @@
             <a class="button" href="#documents"><svg><use href="#file"/></svg>資料を見る</a>
           </div>
         </div>
-        <img class="portrait" src="portfolio-assets/images/sakuto-asakawa.png" width="512" height="512" alt="コントローラーを手にする浅川咲人" fetchpriority="high">
+        <div class="portraits" role="group" aria-label="浅川咲人の写真">
+          <button type="button" class="portrait-prev" aria-label="前の写真"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div aria-live="polite" aria-atomic="true">
+            <figure>
+              <img src="portfolio-assets/images/sakuto-asakawa.png" width="512" height="512" alt="コントローラーを手にする浅川咲人" fetchpriority="high">
+              <figcaption>ゲムダン展示01</figcaption>
+            </figure>
+            <figure hidden>
+              <img src="portfolio-assets/images/sakuto-exhibit.png" width="512" height="512" alt="展示会場で作品のチラシを広げる浅川咲人" fetchpriority="low">
+              <figcaption>ゲムダン展示02</figcaption>
+            </figure>
+            <figure hidden>
+              <img src="portfolio-assets/images/sakuto-board-game.png" width="512" height="512" alt="ボードゲームの手札を持って笑う浅川咲人" fetchpriority="low">
+              <figcaption>趣味のボドゲ中</figcaption>
+            </figure>
+            <figure hidden>
+              <img src="portfolio-assets/images/sakuto-ceremony.png" width="512" height="512" alt="スーツ姿の浅川咲人" fetchpriority="low">
+              <figcaption>成人式</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="portrait-next" aria-label="次の写真"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
       </div>
       <a href="#project" class="scroll" aria-label="作品紹介にスクロール">SCROLL<span></span></a>
     </div>
