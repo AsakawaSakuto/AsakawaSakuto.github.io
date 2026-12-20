@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67 23.8">
+  <defs>
+    <path id="S" d="M1 0H8V2H2V4H7V5H8V9H7V10H0V8H6V6H1V5H0V1H1Z"/>
+    <path id="A" fill-rule="evenodd" d="M0 10V2H1V1H2V0H6V1H7V2H8V10H6V7H2V10ZM2 5H6V2H2Z"/>
+    <path id="K" d="M0 0H2V4H4V3H5V2H6V0H8V3H7V4H6V6H7V7H8V10H6V8H5V7H4V6H2V10H0Z"/>
+    <path id="U" d="M0 0H2V8H6V0H8V9H7V10H1V9H0Z"/>
+    <path id="T" d="M0 0H8V2H5V10H3V2H0Z"/>
+    <path id="O" fill-rule="evenodd" d="M0 1H1V0H7V1H8V9H7V10H1V9H0ZM2 2V8H6V2Z"/>
+    <path id="W" d="M0 0H2V8H4V4H6V8H8V0H10V9H9V10H6V9H4V10H1V9H0Z"/>
+    <g id="first">
+      <use href="#S"/><use href="#A" x="9.5"/><use href="#K" x="19"/>
+      <use href="#U" x="28.5"/><use href="#T" x="38"/><use href="#O" x="47.5"/>
+    </g>
+    <g id="last">
+      <use href="#A"/><use href="#S" x="9.5"/><use href="#A" x="19"/><use href="#K" x="28.5"/>
+      <use href="#A" x="38"/><use href="#W" x="47.5"/><use href="#A" x="59"/>
+    </g>
+  </defs>
+  <use href="#first" y=".65" fill="#768eb6"/><use href="#first" fill="#f4f9ff"/>
+  <use href="#last" y="13.65" fill="#138276"/><use href="#last" y="13" fill="#5af5ce"/>
+</svg>

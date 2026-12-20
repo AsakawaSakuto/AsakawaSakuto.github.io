@@ -1,282 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="ゲームプログラマー浅川咲人のポートフォリオ。自作DirectX 12エンジンによるGIGA Survivorと、ゲーム体験を支えるUI・最適化設計を紹介します。">
-	<meta name="theme-color" content="#080b12">
-	<title>浅川 咲人 | Game Programmer Portfolio</title>
-	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M14 47 29 14h7l14 33h-9l-3-8H26l-3 8Zm15-15h7l-3.5-10Z' fill='%2378f7d4'/%3E%3C/svg%3E">
-	<link rel="stylesheet" href="./styles.css">
-	<script src="./script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1b">
+  <title>浅川 咲人 | Game Programmer Portfolio</title>
+  <meta name="description" content="ゲームプログラマー浅川咲人のポートフォリオ。自作のDirectX 12エンジンで開発中のGIGA Survivorを中心に、大量の敵を動かす工夫と試遊データを使ったゲーム設計を紹介します。">
+  <link rel="icon" href="portfolio-assets/images/bit.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-	<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.57-.3-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.3 3.19 1.2a11 11 0 0 1 5.8 0c2.21-1.5 3.18-1.2 3.18-1.2.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.43-5.3 5.72.41.36.78 1.07.78 2.16v3.17c0 .31.2.67.79.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2v20l16-10Z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 4 5 11 .5 4-2 5-4 3l-3-3H9l-3 3c-2 2-4.5 1-4-3C3 9 4 5 7 5ZM8 8v6m-3-3h6m4 1h2m0-3h2"/></symbol>
+    <symbol id="sword" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M15 0h5v5h-2v2h-2v2h-2v2h-2v2h-2v2h2v2H9v-1H7v-2H6v2H4v2H2v2H0v-4h2v-2h2v-2H3v-2H1V8h3v2h2V8h2V6h2V4h2V2h3Z"/><path d="M17 3 8 12" stroke="#0d5561" stroke-width="1.4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M15 2 9 22" stroke-width="3"/></symbol>
+    <symbol id="user" viewBox="0 0 16 16"><path stroke="none" fill="currentColor" d="M5 0h6v1h1v6h-1v1H5V7H4V1h1zM3 10h10v1h2v2h1v3H0v-3h1v-2h2Z"/></symbol>
+  </svg>
 
-	<header class="site-header" data-header>
-		<a class="brand" href="#top" aria-label="ページ上部へ">
-			<span class="brand-mark">AS</span>
-			<span class="brand-name">SAKUTO ASAKAWA</span>
-		</a>
-		<button class="menu-button" type="button" aria-expanded="false" aria-controls="global-nav" data-menu-button>
-			<span></span><span></span>
-			<span class="sr-only">メニューを開く</span>
-		</button>
-		<nav class="global-nav" id="global-nav" aria-label="メインナビゲーション" data-nav>
-			<a href="#project">作品</a>
-			<a href="#experience">体験設計</a>
-			<a href="#engineering">技術</a>
-			<a href="#works">制作実績</a>
-			<a href="#profile">プロフィール</a>
-		</nav>
-		<a class="header-link" href="https://github.com/AsakawaSakuto/MadoEngine" target="_blank" rel="noreferrer">GitHub</a>
-	</header>
+  <header>
+    <div class="wrap toolbar">
+      <a class="brand" href="#top"><img alt="" src="portfolio-assets/images/bit.svg">SAKUTO ASAKAWA</a>
+      <button id="menu" aria-label="メニュー" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="navigation" aria-label="メインメニュー">
+        <a href="#project">作品紹介</a>
+        <a href="#engineering">技術解説</a>
+        <a href="#works">制作実績</a>
+        <a href="#profile">プロフィール</a>
+        <a href="#documents">資料</a>
+      </nav>
+      <a class="github" href="https://github.com/AsakawaSakuto" target="_blank" rel="noreferrer"><svg><use href="#github"/></svg>GitHub<svg class="out"><use href="#out"/></svg></a>
+    </div>
+  </header>
 
-	<main>
-		<section class="hero" id="top" aria-labelledby="hero-title">
-			<div class="hero-grid"></div>
-			<div class="hero-copy reveal">
-				<p class="eyebrow"><span></span> GAME PROGRAMMER / PORTFOLIO 2026</p>
-				<h1 id="hero-title">気持ちよさを、<br><em>技術で設計する。</em></h1>
-				<p class="hero-lead">大量の敵をなぎ倒す爽快感。迷わず理解できるUI。遊びの手触りを支える描画と最適化。自作エンジンからゲーム体験まで、一つずつ組み立てています。</p>
-				<div class="hero-actions">
-					<a class="button button-primary" href="#project">GIGA Survivorを見る</a>
-					<a class="button button-quiet" href="https://drive.google.com/file/d/1LlU97cRHAiLFWvBAUnom9RXWyxEig96K/view?usp=sharing" target="_blank">技術資料を読む</a>
-				</div>
-				<ul class="tech-list" aria-label="主要技術">
-					<li>C++</li>
-					<li>HLSL</li>
-					<li>DirectX 12</li>
-					<li>自作エンジン</li>
-				</ul>
-			</div>
+  <main>
+    <div class="hero">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="eyebrow">GAME PROGRAMMER PORTFOLIO</div>
+        <h1><img src="portfolio-assets/images/name.svg" alt="SAKUTO ASAKAWA"><span>浅川 咲人</span></h1>
+        <div class="actions">
+          <a class="button primary" href="#project"><svg><use href="#pad"/></svg>作品を見る</a>
+          <a class="button" href="#documents"><svg><use href="#file"/></svg>資料を見る</a>
+        </div>
+      </div>
+      <a href="#project" class="scroll" aria-label="作品紹介にスクロール">SCROLL<span></span></a>
+    </div>
 
-			<div class="hero-visual reveal" data-delay="1">
-				<div class="hero-frame">
-					<img src="./portfolio-assets/images/hero.png" alt="大量の敵に囲まれたGIGA Survivorのゲーム画面" width="960" height="540">
-					<div class="frame-chrome"><span>GIGA_SURVIVOR.exe</span><span>DX12 / DEBUG</span></div>
-					<div class="performance-card">
-						<span class="performance-label">Collision candidates</span>
-						<strong><s>40,000</s> <b>400</b></strong>
-						<span>Static BVHによる約99%削減</span>
-					</div>
-				</div>
-			</div>
+    <section id="project" class="wrap">
+      <h2><svg><use href="#sword"/></svg>FEATURED PROJECT<span>代表作品</span></h2>
+      <div class="feature">
+        <div class="gallery">
+          <button class="screen" aria-label="スクリーンショットを拡大" aria-haspopup="dialog">
+            <img src="portfolio-assets/images/giga-battle.png" width="1280" height="720" alt="100体の敵が迫る戦闘画面">
+            <svg><use href="#zoom"/></svg>
+          </button>
+          <div class="thumbs" aria-label="スクリーンショットを選択">
+            <button aria-pressed="true"><img src="portfolio-assets/images/giga-battle.png" alt="100体の敵が迫る戦闘画面"></button>
+            <button><img src="portfolio-assets/images/giga-title.png" alt="タイトルと総スコアランキング"></button>
+            <button><img src="portfolio-assets/images/giga-weapons.png" alt="15種類の武器から最初のひとつを選択"></button>
+            <button><img src="portfolio-assets/images/giga-upgrade.png" alt="レベルアップ時の強化と武器の選択"></button>
+            <button><img src="portfolio-assets/images/giga-stats.png" alt="武器別の撃破数と与ダメージ"></button>
+            <button><img src="portfolio-assets/images/giga-score.png" alt="生存時間を反映した最終スコアと順位"></button>
+          </div>
+          <p class="caption" aria-live="polite"></p>
+        </div>
+        <div class="intro">
+          <div class="meta">個人制作 <b>/</b> 2026.06 – 開発中</div>
+          <h3>GIGA Survivor</h3>
+          <div class="tags"><span>3Dローグライク</span><span>C++</span><span>DirectX 12</span></div>
+          <p>敵の大群を引きつけ、一撃でなぎ倒す。拾ったアイテムで武器を強化し、次の波に挑む。そんな一瞬の爽快感を何度も味わえるゲームを、自作エンジンで開発しています。</p>
+          <div class="videos">
+            <a href="https://youtu.be/8KPYaxRpVTk" class="button primary" target="_blank" rel="noreferrer"><svg><use href="#play"/></svg>紹介動画を見る<svg class="out"><use href="#out"/></svg></a>
+            <a href="https://youtu.be/rbfnq66yDDg" class="text-link" target="_blank" rel="noreferrer">敵の大量描画を見る<svg class="out"><use href="#out"/></svg></a>
+          </div>
+          <a class="source text-link" href="https://github.com/AsakawaSakuto/MadoEngine" target="_blank" rel="noreferrer"><svg><use href="#github"/></svg>MadoEngine <svg class="out"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div id="experience" class="design">
+        <article>
+          <h3>戦闘から目を離さずに遊べるUI</h3>
+          <p>武器アイコンの背景が下から満ちる動きで、次の攻撃までの時間を表現。攻撃の瞬間にアイコンが弾みます。経験値の獲得音も5段階に変化し、ゲージを見なくてもレベルアップが近いと分かります。</p>
+          <div class="samples">
+            <a class="text-link" href="https://youtu.be/uifbLKZGGts" target="_blank" rel="noreferrer"><svg><use href="#play"/></svg>武器UI</a>
+            <a class="text-link" href="https://youtu.be/C88MBT68BnI" target="_blank" rel="noreferrer"><svg><use href="#play"/></svg>操作ガイド</a>
+            <a class="text-link" href="https://youtu.be/PJKXWgVSWtQ" target="_blank" rel="noreferrer"><svg><use href="#play"/></svg>経験値の音</a>
+          </div>
+        </article>
+        <article>
+          <h3>プレイログを使った難易度調整</h3>
+          <p>1プレイごとに戦績をJSONで出力し、LLMを使ってログの傾向を分析。試遊に立ち会えないときも、どの武器が活躍し、どのタイミングで力尽きたかを振り返り、次の調整に生かしています。</p>
+        </article>
+      </div>
+    </section>
 
-			<a class="scroll-cue" href="#project" aria-label="作品概要へ移動"><span></span>SCROLL</a>
-		</section>
+    <section id="engineering" class="band">
+      <div class="wrap">
+        <h2><svg><use href="#code"/></svg>ENGINEERING<span>技術解説</span></h2>
+        <h3>敵の大群を動かす、3つの工夫</h3>
+        <p>敵100体で各処理の実行時間を個別に計測しました。短縮率は実測値から計算し、整数に丸めています。</p>
+        <div class="benchmarks">
+          <article>
+            <div class="meta">01　/　STATIC BVH</div>
+            <h4>衝突判定の範囲を絞る</h4>
+            <div class="metric">88<small>% 短縮</small></div>
+            <div class="compare"><span>総当たり</span>0.1835 ms</div>
+            <div class="compare" style="--ratio:12.26%"><span>BVH</span>0.0225 ms</div>
+            <p>16 × 16マスの地形をゲーム開始時に階層化。敵に接触しない枝の探索を打ち切り、判定回数を25,600回から平均20.6回に減らしました。</p>
+          </article>
+          <article>
+            <div class="meta">02　/　SKELETON UPDATE</div>
+            <h4>骨格の更新頻度を下げる</h4>
+            <div class="metric">65<small>% 短縮</small></div>
+            <div class="compare"><span>毎フレーム</span>1.3591 ms</div>
+            <div class="compare" style="--ratio:34.75%"><span>3フレームに1回</span>0.4723 ms</div>
+            <p>敵や攻撃が入り乱れる場面で、動きの差を見比べました。敵の骨格更新を3フレームに1回に抑えても、見た目に大きな違いはありませんでした。</p>
+          </article>
+          <article>
+            <div class="meta">03　/　ANIMATION GROUPS</div>
+            <h4>骨格計算を共有する</h4>
+            <div class="metric">94<small>% 短縮</small></div>
+            <div class="compare"><span>100グループ</span>2.0076 ms</div>
+            <div class="compare" style="--ratio:6.4%"><span>4グループ</span>0.1284 ms</div>
+            <p>再生位置を4分の1ずつずらした4組に敵をランダムに振り分け、同時に動いて見えるのを防ぎます。毎フレームの骨格計算は4組分で済みます。</p>
+          </article>
+        </div>
+        <a class="text-link" href="https://drive.google.com/file/d/1LlU97cRHAiLFWvBAUnom9RXWyxEig96K/view?usp=sharing" target="_blank" rel="noreferrer"><svg><use href="#file"/></svg>プログラム説明資料を読む<svg class="out"><use href="#out"/></svg></a>
+      </div>
+    </section>
 
-		<section class="signal-strip" aria-label="ポートフォリオ概要">
-			<div><span>01</span><strong>個人開発</strong><small>企画・実装・演出</small></div>
-			<div><span>02</span><strong>14作品</strong><small>個人・チーム制作</small></div>
-			<div><span>03</span><strong>UI × 技術</strong><small>遊びやすさを設計</small></div>
-			<div><span>04</span><strong>DirectX 12</strong><small>自作ゲームエンジン</small></div>
-		</section>
+    <section id="works" class="wrap">
+      <h2><svg><use href="#pad"/></svg>WORKS<span>制作実績</span></h2>
+      <article class="event">
+        <img src="portfolio-assets/images/exhibit.jpg" alt="東京ゲームダンジョン14のGIGA Survivor展示ブース" loading="lazy" width="2048" height="1537">
+        <div>
+          <div class="meta">EXHIBITION　/　2026.10.31</div>
+          <h3>東京ゲームダンジョン14に出展</h3>
+          <p>会場で初めて遊ぶ人にも、1プレイで強くなる楽しさを味わってほしい。そこで「頑張れば5分生き残れる」難易度を目指し、序盤の敵を減らし、90秒ごとに大群が押し寄せるように調整。レリックの効果も2倍にしました。</p>
+          <h4>会場での生存時間</h4>
+          <div class="distribution" aria-hidden="true"></div>
+          <ul><li>1分未満 <strong>10%</strong></li><li>1〜5分未満 <strong>50%</strong></li><li>5分以上 <strong>40%</strong></li></ul>
+        </div>
+      </article>
+      <div class="works">
+        <a href="https://youtu.be/vup2Q_M6jts" target="_blank" rel="noreferrer">
+          <img src="portfolio-assets/images/culbom.jpg" alt="CULBOMのゲーム画面" loading="lazy">
+          <div class="meta">チーム制作　/　78作品中 8位</div>
+          <h3>CULBOM<svg><use href="#out"/></svg></h3>
+          <p>ゲームシーン全般を担当。BPMに合わせて演出やエフェクトを制御する仕組みを実装しました。</p>
+        </a>
+        <a href="https://youtu.be/pjILd9fvQoE" target="_blank" rel="noreferrer">
+          <img src="portfolio-assets/images/cider.jpg" alt="クマサイダーのタイトル画面" loading="lazy">
+          <div class="meta">チーム制作　/　81作品中 12位</div>
+          <h3>おかしあつめてクマサイダー<svg><use href="#out"/></svg></h3>
+          <p>自作エンジンを初めてチームに提供。タイトルとリザルト、エフェクト制作を担当しました。</p>
+        </a>
+        <a href="https://youtu.be/ehPhYm7hDxU" target="_blank" rel="noreferrer">
+          <img src="portfolio-assets/images/repair.jpg" alt="Program Repairのゲーム画面" loading="lazy">
+          <div class="meta">個人制作　/　1か月</div>
+          <h3>Program Repair<svg><use href="#out"/></svg></h3>
+          <p>企画から実装まですべて手がけた初めてのゲーム。ゲームオーバーの演出に特に力を入れました。</p>
+        </a>
+      </div>
+    </section>
 
-		<section class="section project-section" id="project" aria-labelledby="project-title">
-			<div class="section-heading reveal">
-				<p class="section-index">01 / FEATURED PROJECT</p>
-				<h2 id="project-title">GIGA Survivor</h2>
-				<p>大量の敵を倒しながら成長していく、個人制作の3Dローグライク。繰り返し遊びたくなる「爽快感のあるゲーム体験」を目標に開発しています。</p>
-			</div>
-
-			<div class="project-layout">
-				<button class="media-card media-card-large reveal" type="button" data-image="./portfolio-assets/images/game-overview.png" data-alt="GIGA Survivorの作品概要">
-					<img src="./portfolio-assets/images/game-overview.png" alt="GIGA Survivorの作品概要とゲーム画面" width="960" height="540" loading="lazy">
-					<span class="media-action">画像を拡大</span>
-				</button>
-
-				<div class="project-facts reveal" data-delay="1">
-					<div class="fact"><span>GENRE</span><strong>3Dローグライク</strong></div>
-					<div class="fact"><span>TEAM</span><strong>個人制作</strong></div>
-					<div class="fact"><span>PERIOD</span><strong>2026.06 - 現在</strong></div>
-					<div class="fact"><span>ENGINE</span><strong>自作エンジン</strong></div>
-					<p class="project-note">フィールドを埋め尽くす敵、派手なダメージ表示、アイテムが大量に落ちる達成感。処理負荷と向き合いながら、画面の密度そのものを遊びの価値へ変えています。</p>
-				</div>
-			</div>
-		</section>
-
-		<section class="section experience-section" id="experience" aria-labelledby="experience-title">
-			<div class="section-heading split-heading reveal">
-				<div>
-					<p class="section-index">02 / GAME FEEL</p>
-					<h2 id="experience-title">伝わる。動く。<br>気持ちよくなる。</h2>
-				</div>
-				<p>ゲームらしさは、入力に対する小さな反応の積み重ね。見た瞬間に意味が伝わり、操作した瞬間に手応えが返るよう、UIとアニメーションを調整しています。</p>
-			</div>
-
-			<div class="experience-grid">
-				<article class="experience-card reveal">
-					<button class="card-image" type="button" data-image="./portfolio-assets/images/ui-rarity.png" data-alt="レアリティごとに色を変えた選択肢UIの改善前後">
-						<img src="./portfolio-assets/images/ui-rarity.png" alt="選択肢UIの改善前後" width="960" height="540" loading="lazy">
-					</button>
-					<div class="card-body">
-						<span class="card-number">01</span>
-						<h3>色で判断できる選択UI</h3>
-						<p>枠だけでなくUI全体をレアリティ色へ寄せ、選択肢の価値を一目で把握できる構成へ改善。</p>
-					</div>
-				</article>
-
-				<article class="experience-card reveal" data-delay="1">
-					<button class="card-image" type="button" data-image="./portfolio-assets/images/ui-weapon.png" data-alt="クールタイムと攻撃のタイミングを動きで示す武器UI">
-						<img src="./portfolio-assets/images/ui-weapon.png" alt="動きで状態を伝える武器UI" width="960" height="540" loading="lazy">
-					</button>
-					<div class="card-body">
-						<span class="card-number">02</span>
-						<h3>攻撃のリズムを見せる</h3>
-						<p>背景画像の上昇でクールタイムを可視化し、攻撃時にはUIを拡大。画面の隅から戦闘のテンポを演出。</p>
-					</div>
-				</article>
-
-				<article class="experience-card reveal" data-delay="2">
-					<button class="card-image" type="button" data-image="./portfolio-assets/images/landing-marker.png" data-alt="空中のプレイヤーと着地点マーカー">
-						<img src="./portfolio-assets/images/landing-marker.png" alt="着地点を立体的に示すマーカー" width="960" height="540" loading="lazy">
-					</button>
-					<div class="card-body">
-						<span class="card-number">03</span>
-						<h3>空中でも位置を見失わない</h3>
-						<p>真下の影ではモデルが平面的に見える課題に対し、立体的な着地点マーカーで距離感と視認性を両立。</p>
-					</div>
-				</article>
-			</div>
-
-			<div class="design-principles reveal">
-				<span>DESIGN PRINCIPLES</span>
-				<ul>
-					<li>UIに動きを持たせ、画面を盛り上げる</li>
-					<li>遊び手が感じる分かりづらさや不快感を取り除く</li>
-					<li>アニメーションを利用し、意図を大きく伝える</li>
-				</ul>
-			</div>
-		</section>
-
-		<section class="section engineering-section" id="engineering" aria-labelledby="engineering-title">
-			<div class="section-heading split-heading reveal">
-				<div>
-					<p class="section-index">03 / ENGINEERING CASE</p>
-					<h2 id="engineering-title">Static BVHで、<br>爽快感を守る。</h2>
-				</div>
-				<p>大量の敵を出すというゲーム体験の目標から、衝突判定のボトルネックを特定。地形が静的であることに着目し、必要十分な仕組みへ問題を単純化しました。</p>
-			</div>
-
-			<div class="case-flow">
-				<article class="case-step reveal">
-					<div class="step-label"><span>STEP 01</span><strong>課題</strong></div>
-					<div class="step-content">
-						<h3>総当たり判定が敵の数とともに増加</h3>
-						<p>20 × 20のマップブロックと敵100体を判定し、組み合わせは1フレームあたり40,000回。DebugビルドではFPSが大きく低下しました。</p>
-					</div>
-					<button class="step-image" type="button" data-image="./portfolio-assets/images/collision-problem.png" data-alt="総当たり衝突判定の問題説明">
-						<img src="./portfolio-assets/images/collision-problem.png" alt="総当たり判定による負荷の説明" width="960" height="540" loading="lazy">
-					</button>
-				</article>
-
-				<article class="case-step reveal">
-					<div class="step-label"><span>STEP 02</span><strong>選定</strong></div>
-					<div class="step-content">
-						<h3>動かない地形にStatic BVHを採用</h3>
-						<p>K-d Tree、Dynamic BVH、Static BVHを比較。地形のAABBは初期化後に動かないため、木の更新を持たないStatic BVHが目的と実装範囲に最適と判断しました。</p>
-					</div>
-					<button class="step-image" type="button" data-image="./portfolio-assets/images/bvh-compare.png" data-alt="空間分割法の比較">
-						<img src="./portfolio-assets/images/bvh-compare.png" alt="K-d TreeとBVHの比較" width="960" height="540" loading="lazy">
-					</button>
-				</article>
-
-				<article class="case-step reveal">
-					<div class="step-label"><span>STEP 03</span><strong>実装</strong></div>
-					<div class="step-content">
-						<h3>交差しない枝を早期に除外</h3>
-						<p>マップ生成時にAABBを登録し、ゲーム開始時に木を一度だけ構築。毎フレームの探索では交差しないノード以下を省き、詳細判定の候補だけを返します。</p>
-					</div>
-					<button class="step-image" type="button" data-image="./portfolio-assets/images/bvh-pipeline.png" data-alt="マップ登録から詳細判定までのパイプライン">
-						<img src="./portfolio-assets/images/bvh-pipeline.png" alt="Static BVHを用いた衝突判定パイプライン" width="960" height="540" loading="lazy">
-					</button>
-				</article>
-			</div>
-
-			<div class="result-panel reveal">
-				<div class="result-copy">
-					<p class="section-index">MEASURED RESULT / DEBUG BUILD</p>
-					<h3>候補数を約99%削減。<br>FPSは17から42へ。</h3>
-					<p>最適化は数字を改善するためだけではなく、大量の敵・エフェクト・ドロップアイテムを同時に見せる体験へ直結しています。</p>
-					<div class="result-metrics">
-						<div><span>判定候補数</span><strong>40,000 <i>→</i> 400</strong></div>
-						<div><span>フレームレート</span><strong>17 <i>→</i> 42 <small>FPS</small></strong></div>
-					</div>
-				</div>
-				<button class="result-image" type="button" data-image="./portfolio-assets/images/bvh-result.png" data-alt="Static BVH適用前後の検証結果">
-					<img src="./portfolio-assets/images/bvh-result.png" alt="Static BVHの適用前後を比較した検証結果" width="960" height="540" loading="lazy">
-				</button>
-			</div>
-		</section>
-
-		<section class="section works-section" id="works" aria-labelledby="works-title">
-			<div class="section-heading reveal">
-				<p class="section-index">04 / SELECTED WORKS</p>
-				<h2 id="works-title">制作実績</h2>
-				<p>個人制作から自作エンジンを使ったチーム制作まで、役割を広げながら取り組んできました。</p>
-			</div>
-
-			<div class="works-grid">
-				<article class="work-card reveal">
-					<button type="button" data-image="./portfolio-assets/images/program-repair.png" data-alt="Program Repairの作品紹介">
-						<img src="./portfolio-assets/images/program-repair.png" alt="Program Repairのゲーム画面" width="960" height="540" loading="lazy">
-					</button>
-					<div><span>1年次 / 個人制作 / 1か月</span><h3>Program Repair</h3><p>初めて制作したゲーム。企画から実装まで、すべてを担当。</p></div>
-				</article>
-				<article class="work-card reveal" data-delay="1">
-					<button type="button" data-image="./portfolio-assets/images/kumacider.png" data-alt="おかしあつめてクマサイダーの作品紹介">
-						<img src="./portfolio-assets/images/kumacider.png" alt="おかしあつめてクマサイダーのゲーム画面" width="960" height="540" loading="lazy">
-					</button>
-					<div><span>2年次 / チーム制作 / 12位・81作品</span><h3>おかしあつめて<br>クマサイダー</h3><p>自作エンジンの提供、エフェクト、タイトル・リザルトシーンを担当。</p></div>
-				</article>
-				<article class="work-card reveal" data-delay="2">
-					<button type="button" data-image="./portfolio-assets/images/culbom.png" data-alt="CULBOMの作品紹介">
-						<img src="./portfolio-assets/images/culbom.png" alt="CULBOMのゲーム画面" width="960" height="540" loading="lazy">
-					</button>
-					<div><span>2年次 / チーム制作 / 8位・78作品</span><h3>CULBOM</h3><p>ゲームシーン全般、BPMシステム、演出、エフェクトを担当。</p></div>
-				</article>
-			</div>
-		</section>
-
-		<section class="section profile-section" id="profile" aria-labelledby="profile-title">
-			<div class="profile-layout">
-				<div class="profile-copy reveal">
-					<p class="section-index">05 / ABOUT</p>
-					<p class="profile-kicker">GAME PROGRAMMER</p>
-					<h2 id="profile-title">浅川 咲人<span>SAKUTO ASAKAWA</span></h2>
-					<p class="profile-lead">アプリケーション開発、エフェクト制作、そして「ゲームらしさ」を作ることが得意です。遊ぶ人が感じる小さな違和感を拾い、技術と演出の両面から改善します。</p>
-					<div class="skills">
-						<div><span>LANGUAGE</span><p>C++ / C# / HLSL</p></div>
-						<div><span>GRAPHICS</span><p>DirectX 12 / ImGui</p></div>
-						<div><span>TOOLS</span><p>Visual Studio / GitHub / Blender / FireAlpaca</p></div>
-						<div><span>INTERESTS</span><p>カラオケ / グルメ / ボードゲーム</p></div>
-					</div>
-					<a class="button button-primary" href="https://github.com/AsakawaSakuto" target="_blank" rel="noreferrer">GitHubプロフィール</a>
-				</div>
-
-				<div class="document-panel reveal" data-delay="1">
-					<p>DOCUMENTS</p>
-					<a href="./portfolio-assets/documents/portfolio.pdf" target="_blank">
-						<span>01</span><strong>ポートフォリオ</strong><small>作品・制作実績</small>
-					</a>
-					<a href="https://drive.google.com/file/d/1LlU97cRHAiLFWvBAUnom9RXWyxEig96K/view?usp=sharing" target="_blank">
-						<span>02</span><strong>プログラム説明資料</strong><small>Static BVHによる軽量化</small>
-					</a>
-					<p class="document-note">PDF形式で詳しい資料をご覧いただけます。</p>
-				</div>
-			</div>
-		</section>
-	</main>
-
-	<footer class="site-footer">
-		<div><span class="brand-mark">AS</span><p>SAKUTO ASAKAWA<br>GAME PROGRAMMER PORTFOLIO</p></div>
-		<a href="#top">ページ上部へ</a>
-	</footer>
-
-	<dialog class="image-dialog" data-dialog>
-		<button class="dialog-close" type="button" aria-label="拡大画像を閉じる" data-dialog-close>×</button>
-		<img src="" alt="" data-dialog-image>
-	</dialog>
+    <div class="band">
+      <div class="wrap about">
+        <section id="profile">
+          <h2><svg><use href="#user"/></svg>PROFILE<span>プロフィール</span></h2>
+          <h3>浅川 咲人 <small>SAKUTO ASAKAWA</small></h3>
+          <p>個人・チームで計14作品を制作。ゲームのアプリケーション開発とエフェクト制作が得意です。入力した瞬間の反応や音の変化など、遊ぶ人が手応えを感じる細部まで作り込みます。</p>
+          <dl>
+            <dt>言語</dt><dd>C++ / C# / HLSL</dd>
+            <dt>描画・UI</dt><dd>DirectX 12 / ImGui</dd>
+            <dt>ツール</dt><dd>Visual Studio / GitHub / Blender / FireAlpaca</dd>
+            <dt>趣味</dt><dd>カラオケ / グルメ / ボードゲーム</dd>
+          </dl>
+        </section>
+        <section id="documents">
+          <h2><svg><use href="#file"/></svg>DOCUMENTS<span>資料</span></h2>
+          <a class="document" href="https://drive.google.com/file/d/1HD6__MNB3eevJFo6soeuMGPbrrB-4BBb/view?usp=sharing" target="_blank" rel="noreferrer">
+            <span class="pdf">PDF</span><span>ポートフォリオ<small>作品紹介・制作の記録・展示レポート</small></span><svg><use href="#out"/></svg>
+          </a>
+          <a class="document" href="https://drive.google.com/file/d/1LlU97cRHAiLFWvBAUnom9RXWyxEig96K/view?usp=sharing" target="_blank" rel="noreferrer">
+            <span class="pdf">PDF</span><span>プログラム説明資料<small>衝突判定・骨格計算・アニメーション</small></span><svg><use href="#out"/></svg>
+          </a>
+          <p class="note">Google Drive で開きます。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img alt="" src="portfolio-assets/images/bit.svg">SAKUTO ASAKAWA</a><a class="text-link" href="#top">PAGE TOP ↑</a></footer>
+  <dialog aria-label="スクリーンショットギャラリー">
+    <button class="close" aria-label="閉じる" autofocus>×</button>
+    <img class="large" alt="">
+    <div class="controls">
+      <button aria-label="前の画像" class="prev"><svg><use href="#arrow"/></svg></button>
+      <p class="caption" aria-live="polite"></p>
+      <button aria-label="次の画像" class="next"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>
