@@ -33,16 +33,6 @@ window.addEventListener("hashchange", markSection);
 window.addEventListener("scroll", markSection, { passive: true });
 markSection();
 
-const sky = document.querySelector(".sky");
-for (let n = 0; n < 26; n++) {
-  const spark = document.createElement("i");
-  spark.style.left = (48 + Math.random() * 51) + "%";
-  spark.style.top = (45 + Math.random() * 46) + "%";
-  spark.style.animationDelay = -Math.random() * 9 + "s";
-  spark.style.animationDuration = 5 + Math.random() * 5 + "s";
-  sky.append(spark);
-}
-
 const thumbs = [...document.querySelectorAll(".thumbs button")];
 const screenButton = document.querySelector(".screen");
 const dialog = document.querySelector("dialog");
