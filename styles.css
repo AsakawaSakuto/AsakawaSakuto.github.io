@@ -83,13 +83,7 @@ nav a.active::after { content: ""; position: absolute; bottom: 1px; left: 50%; w
 #menu { display: none; }
 
 /* Portrait and wordmark */
-.hero {
-  --ink: #102340;
-  --accent: #006b5b;
-  position: relative;
-  background: #e2f5f1;
-  color: var(--ink);
-}
+.hero { position: relative; }
 .hero .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 38%;
@@ -104,12 +98,10 @@ nav a.active::after { content: ""; position: absolute; bottom: 1px; left: 50%; w
   }
 }
 .portrait { width: 100%; }
-.eyebrow, .meta, .scroll, .caption b { font: 700 14px/1.4 var(--type); color: var(--mint); letter-spacing: .14em; }
-.eyebrow { color: var(--accent); display: flex; align-items: center; gap: 16px; font-size: clamp(14px,1.15vw,19px); letter-spacing: .19em; }
-.eyebrow::before { content: ""; background: var(--accent); width: 8px; height: 8px; box-shadow: 16px 0 #1ba98d, 32px 0 #75d1b8; margin-right: 24px; }
-h1 img { width: 100%; margin: var(--group-space) 0 24px; }
+.meta, .scroll, .caption b { font: 700 14px/1.4 var(--type); color: var(--mint); letter-spacing: .14em; }
+h1 img { width: 100%; margin-bottom: var(--group-space); }
 h1 span { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: clamp(20px,1.75vw,30px); line-height: 1.5; letter-spacing: .22em; }
-h1 small { border-left: 1px solid #77a9a0; padding-left: 16px; color: var(--accent); font-size: clamp(14px, 1.25vw, 20px); letter-spacing: .06em; }
+h1 small { border-left: 1px solid #53688d; padding-left: 16px; color: var(--mint); font-size: clamp(14px, 1.25vw, 20px); letter-spacing: .06em; }
 .actions { gap: 16px; margin-top: var(--control-space); }
 .button {
   gap: 16px;
@@ -128,21 +120,17 @@ h1 small { border-left: 1px solid #77a9a0; padding-left: 16px; color: var(--acce
 .primary { border-color: var(--mint); background: var(--mint); color: #031b26; box-shadow: 0 3px 0 #159887; }
 .primary:hover { background: #9effdf; transform: translateY(-2px); }
 .primary:active { transform: translateY(2px); }
-.actions .primary { background: var(--ink); border-color: var(--ink); color: white; box-shadow: 0 3px 0 #007663; }
-.actions .primary:hover { background: var(--accent); border-color: var(--accent); }
-.actions .button:not(.primary) { background: transparent; border-color: var(--ink); }
-.actions .button:not(.primary):hover { color: var(--accent); border-color: var(--accent); background: #fff; }
 .scroll {
   position: absolute;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--ink);
+  color: var(--muted);
   font-size: 11px;
   letter-spacing: .25em;
   text-align: center;
 }
-.scroll span { display: block; width: 16px; height: 10px; margin: 8px auto 0; background: var(--accent); clip-path: polygon(0 0,25% 0,25% 30%,40% 30%,40% 60%,60% 60%,60% 30%,75% 30%,75% 0,100% 0,100% 40%,80% 40%,80% 70%,65% 70%,65% 100%,35% 100%,35% 70%,20% 70%,20% 40%,0 40%); animation: bob 2s infinite; }
+.scroll span { display: block; width: 16px; height: 10px; margin: 8px auto 0; background: var(--mint); clip-path: polygon(0 0,25% 0,25% 30%,40% 30%,40% 60%,60% 60%,60% 30%,75% 30%,75% 0,100% 0,100% 40%,80% 40%,80% 70%,65% 70%,65% 100%,35% 100%,35% 70%,20% 70%,20% 40%,0 40%); animation: bob 2s infinite; }
 @keyframes bob { 50% { transform: translateY(5px); } }
 
 /* Game footage */
@@ -268,8 +256,7 @@ dialog::backdrop { background: #010510f5; }
   @supports (margin: round(nearest, 1vw, 8px)) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr) max(288px, round(nearest, 42%, 8px)); }
   }
-  .eyebrow { font-size: 12px; }
-  h1 img { margin-block: 16px; }
+  h1 img { margin-bottom: 16px; }
   .actions .button { padding-inline: 16px; min-width: 144px; gap: 8px; font-size: 14px; }
   .feature, .design, .about, .event { grid-template-columns: 1fr; gap: 32px; }
   .about { gap: 64px; }
@@ -301,9 +288,7 @@ dialog::backdrop { background: #010510f5; }
     /* Keep both insets on the grid, including on odd-width phones. */
     .portrait { width: calc(100% - 2 * round(nearest, 50% - 108px, 8px)); }
   }
-  .eyebrow, h1 span, .actions { justify-content: center; }
-  .eyebrow { font-size: clamp(11px,2.85vw,15px); line-height: 16px; gap: 8px; }
-  .eyebrow::before { width: 6px; height: 6px; box-shadow: 12px 0 #1ba98d, 24px 0 #75d1b8; margin-right: 24px; }
+  h1 span, .actions { justify-content: center; }
   h1 img { width: min(100%, 400px); margin-inline: auto; }
   h1 span { font-size: 18px; }
   .actions { margin-top: 24px; }

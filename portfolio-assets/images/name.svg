@@ -16,6 +16,6 @@
       <use href="#A" x="38"/><use href="#W" x="47.5"/><use href="#A" x="59"/>
     </g>
   </defs>
-  <use href="#first" y=".65" fill="#8096aa"/><use href="#first" fill="#102340"/>
-  <use href="#last" y="13.65" fill="#54b59f"/><use href="#last" y="13" fill="#007663"/>
+  <use href="#first" y=".65" fill="#768eb6"/><use href="#first" fill="#f4f9ff"/>
+  <use href="#last" y="13.65" fill="#138276"/><use href="#last" y="13" fill="#5af5ce"/>
 </svg>
