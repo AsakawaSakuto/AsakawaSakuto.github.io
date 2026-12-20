@@ -108,7 +108,8 @@ nav a.active::after { content: ""; position: absolute; bottom: 1px; left: 50%; w
 .eyebrow { color: var(--accent); display: flex; align-items: center; gap: 16px; font-size: clamp(14px,1.15vw,19px); letter-spacing: .19em; }
 .eyebrow::before { content: ""; background: var(--accent); width: 8px; height: 8px; box-shadow: 16px 0 #1ba98d, 32px 0 #75d1b8; margin-right: 24px; }
 h1 img { width: 100%; margin: var(--group-space) 0 24px; }
-h1 span { display: block; font-size: clamp(20px,1.75vw,30px); line-height: 1.5; letter-spacing: .22em; }
+h1 span { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: clamp(20px,1.75vw,30px); line-height: 1.5; letter-spacing: .22em; }
+h1 small { border-left: 1px solid #77a9a0; padding-left: 16px; color: var(--accent); font-size: clamp(14px, 1.25vw, 20px); letter-spacing: .06em; }
 .actions { gap: 16px; margin-top: var(--control-space); }
 .button {
   gap: 16px;
@@ -220,6 +221,7 @@ p { color: #b9c7dd; line-height: 2; }
 .about p, dl { font-size: 15px; }
 dl { display: grid; grid-template-columns: 96px auto; gap: 8px; margin-top: 24px; }
 dt { color: var(--muted); }
+.hobbies { word-break: keep-all; text-wrap: balance; }
 .document { gap: 16px; padding-block: 24px; border-bottom: 1px solid var(--line); font-size: clamp(17px,1.42vw,22px); font-weight: bold; }
 .document:first-of-type { border-top: 1px solid var(--line); }
 .pdf { color: var(--mint); border: 1px solid; border-radius: 3px; padding: 8px; font: 700 13px var(--type); }
@@ -299,7 +301,7 @@ dialog::backdrop { background: #010510f5; }
     /* Keep both insets on the grid, including on odd-width phones. */
     .portrait { width: calc(100% - 2 * round(nearest, 50% - 108px, 8px)); }
   }
-  .eyebrow, .actions { justify-content: center; }
+  .eyebrow, h1 span, .actions { justify-content: center; }
   .eyebrow { font-size: clamp(11px,2.85vw,15px); line-height: 16px; gap: 8px; }
   .eyebrow::before { width: 6px; height: 6px; box-shadow: 12px 0 #1ba98d, 24px 0 #75d1b8; margin-right: 24px; }
   h1 img { width: min(100%, 400px); margin-inline: auto; }
